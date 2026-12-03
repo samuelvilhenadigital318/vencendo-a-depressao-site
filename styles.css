@@ -64,6 +64,19 @@ body {
 
 img { max-width: 100%; display: block; }
 
+/* ---------------------------------------------------------
+   Divisores de seção (onda, suaviza a troca de cor)
+   --------------------------------------------------------- */
+.wave-divider {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 58px;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.wave-divider svg { width: 100%; height: 100%; display: block; }
+
 a { color: inherit; }
 
 :focus-visible {
@@ -375,6 +388,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
    Faixa de destaques (números)
    --------------------------------------------------------- */
 .stats-strip {
+  position: relative;
   background: var(--navy-mid);
   padding: 36px 0;
 }
@@ -449,8 +463,15 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .toc li {
   position: relative;
-  padding: 26px 0 26px 40px;
+  padding: 26px 20px 26px 40px;
+  margin: 0 -20px;
+  border-radius: 4px;
   border-bottom: 1px solid rgba(74, 70, 62, 0.12);
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+.toc li:hover {
+  background: rgba(201, 150, 46, 0.07);
+  padding-left: 46px;
 }
 .toc li:last-child { border-bottom: none; }
 .toc .num {
@@ -548,6 +569,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
   background: var(--cream);
   border-radius: 6px;
   border: 1px solid rgba(201, 150, 46, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.how-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 28px -16px rgba(14, 26, 46, 0.3);
+  border-color: var(--gold);
 }
 .how-num {
   display: inline-flex;
@@ -590,6 +617,11 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .qualify-no, .qualify-yes {
   padding: 28px 30px;
   border-radius: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.qualify-no:hover, .qualify-yes:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 26px -18px rgba(14, 26, 46, 0.35);
 }
 .qualify-no {
   background: rgba(74, 70, 62, 0.06);
@@ -636,6 +668,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
    Garantia (selo)
    --------------------------------------------------------- */
 .guarantee {
+  position: relative;
   padding: 70px 0;
   background: var(--navy-mid);
   color: var(--cream);
@@ -774,6 +807,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
    FAQ
    --------------------------------------------------------- */
 .faq {
+  position: relative;
   padding: 90px 0 100px;
   background: var(--cream);
 }
@@ -792,7 +826,9 @@ p { margin: 0 0 1em; max-width: 62ch; }
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  transition: color 0.2s ease;
 }
+.faq summary:hover { color: var(--gold); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary .icon {
   flex: none;
