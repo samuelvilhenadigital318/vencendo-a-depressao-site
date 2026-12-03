@@ -273,6 +273,17 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .excerpt-card { display: none; }
 }
 
+.micro-assurance {
+  margin: 16px 0 0;
+  font-size: 0.86rem;
+  color: var(--gold-pale);
+  opacity: 0.85;
+}
+.micro-assurance-center {
+  text-align: center;
+  margin-top: 14px;
+}
+
 .trust-row {
   list-style: none;
   margin: 26px 0 0;
@@ -510,6 +521,116 @@ p { margin: 0 0 1em; max-width: 62ch; }
   margin: 48px auto 0;
   width: fit-content;
 }
+.for-whom-note {
+  text-align: center;
+  margin: 18px auto 0;
+  max-width: 44ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--gold-pale);
+}
+
+/* ---------------------------------------------------------
+   Como funciona (mecanismo em 3 passos)
+   --------------------------------------------------------- */
+.how {
+  padding: 90px 0 40px;
+  background: var(--paper);
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.how-step {
+  padding: 32px 28px;
+  background: var(--cream);
+  border-radius: 6px;
+  border: 1px solid rgba(201, 150, 46, 0.2);
+}
+.how-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--navy-deep);
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.how-step h3 {
+  font-size: 1.25rem;
+  color: var(--navy-deep);
+  margin-bottom: 10px;
+}
+.how-step p {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .how-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------
+   Para quem é / não é (qualificação)
+   --------------------------------------------------------- */
+.qualify {
+  padding: 70px 0;
+  background: var(--cream);
+}
+.qualify-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.qualify-no, .qualify-yes {
+  padding: 28px 30px;
+  border-radius: 6px;
+}
+.qualify-no {
+  background: rgba(74, 70, 62, 0.06);
+  border: 1px solid rgba(74, 70, 62, 0.15);
+}
+.qualify-yes {
+  background: rgba(201, 150, 46, 0.1);
+  border: 1px solid var(--rule);
+}
+.qualify h3 {
+  font-size: 1.1rem;
+  color: var(--navy-deep);
+  margin-bottom: 16px;
+}
+.qualify h3 em { color: var(--gold); font-style: normal; }
+.qualify ul { list-style: none; margin: 0; padding: 0; }
+.qualify li {
+  padding: 10px 0 10px 24px;
+  position: relative;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  border-bottom: 1px solid rgba(74, 70, 62, 0.1);
+}
+.qualify li:last-child { border-bottom: none; }
+.qualify-no li::before {
+  content: "✕";
+  position: absolute;
+  left: 0; top: 10px;
+  color: #a85a3f;
+  font-size: 0.85rem;
+}
+.qualify-yes li::before {
+  content: "✓";
+  position: absolute;
+  left: 0; top: 10px;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+@media (max-width: 760px) {
+  .qualify-grid { grid-template-columns: 1fr; }
+}
 
 /* ---------------------------------------------------------
    Garantia (selo)
@@ -585,6 +706,12 @@ p { margin: 0 0 1em; max-width: 62ch; }
   font-size: clamp(2.3rem, 4.4vw, 3.4rem);
   line-height: 1.05;
   color: #fff;
+}
+.offer-sub {
+  margin: 18px auto 0;
+  max-width: 48ch;
+  color: var(--gold-pale);
+  font-size: 1.02rem;
 }
 .value-stack {
   margin: 36px auto 0;
