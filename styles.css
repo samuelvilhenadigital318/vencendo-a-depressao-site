@@ -215,6 +215,19 @@ p { margin: 0 0 1em; max-width: 62ch; }
   color: var(--gold-light);
 }
 
+.hero-copy .hero-subtitle {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0;
+  animation: hero-rise 0.8s cubic-bezier(.2,.7,.3,1) forwards;
+  animation-delay: 0.26s;
+}
+
 .hero-copy .lede {
   margin-top: 26px;
   font-size: 1.22rem;
