@@ -191,6 +191,32 @@ p { margin: 0 0 1em; max-width: 62ch; }
   font-weight: 600;
 }
 
+.trust-row {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+.trust-row li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--gold-pale);
+}
+.trust-row svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--gold-light);
+  flex: none;
+}
+.trust-row-center {
+  justify-content: center;
+  margin-top: 20px;
+}
+
 .hero-figure {
   position: relative;
   display: flex;
@@ -396,6 +422,63 @@ p { margin: 0 0 1em; max-width: 62ch; }
   background: var(--gold-light);
 }
 
+.for-whom-cta {
+  display: flex;
+  margin: 48px auto 0;
+  width: fit-content;
+}
+
+/* ---------------------------------------------------------
+   Garantia (selo)
+   --------------------------------------------------------- */
+.guarantee {
+  padding: 70px 0;
+  background: var(--navy-mid);
+  color: var(--cream);
+}
+.guarantee-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 48px);
+}
+.guarantee-seal {
+  flex: none;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: rgba(246, 241, 231, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.guarantee-seal svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--gold-light);
+}
+.guarantee-seal span {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--gold-light);
+}
+.guarantee h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+.guarantee p {
+  color: var(--gold-pale);
+  margin: 0;
+  max-width: 54ch;
+}
+@media (max-width: 640px) {
+  .guarantee-inner { flex-direction: column; text-align: center; }
+}
+
 /* ---------------------------------------------------------
    Preço / CTA final
    --------------------------------------------------------- */
@@ -418,6 +501,42 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .offer h2 {
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   color: #fff;
+}
+.value-stack {
+  margin: 36px auto 0;
+  max-width: 420px;
+  background: rgba(14, 26, 46, 0.3);
+  border: 1px solid rgba(246, 241, 231, 0.18);
+  border-radius: 6px;
+  padding: 26px 28px;
+  text-align: left;
+}
+.value-stack-title {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--gold-light);
+  margin: 0 0 14px;
+  font-size: 1rem;
+}
+.value-stack ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.value-stack li {
+  position: relative;
+  padding: 8px 0 8px 28px;
+  color: var(--cream);
+  font-size: 0.98rem;
+}
+.value-stack li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 13px;
+  width: 14px; height: 8px;
+  border-left: 2px solid var(--gold-light);
+  border-bottom: 2px solid var(--gold-light);
+  transform: rotate(-45deg);
 }
 .offer .price {
   margin: 30px 0 8px;
@@ -494,7 +613,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 footer {
   background: var(--navy-deep);
   color: rgba(246, 241, 231, 0.65);
-  padding: 48px 0 60px;
+  padding: 48px 0 100px;
   font-size: 0.9rem;
 }
 footer .foot-top {
@@ -510,6 +629,41 @@ footer .foot-top {
 footer .mark { font-family: var(--serif); color: var(--gold-pale); font-size: 1rem; }
 footer .disclaimer { max-width: 52ch; }
 footer .disclaimer strong { color: var(--gold-pale); display: block; margin-bottom: 6px; font-weight: 600; }
+
+/* ---------------------------------------------------------
+   Barra fixa de compra
+   --------------------------------------------------------- */
+.sticky-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  background: rgba(14, 26, 46, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(242, 200, 121, 0.22);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.sticky-bar.is-visible { transform: translateY(0); }
+.sticky-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.sticky-bar-text {
+  font-family: var(--serif);
+  color: var(--gold-pale);
+  font-size: 0.95rem;
+}
+.sticky-bar-text strong { color: #fff; margin-left: 6px; }
+.sticky-bar .btn { padding: 10px 22px; font-size: 0.92rem; }
+
+@media (max-width: 560px) {
+  .sticky-bar-text { font-size: 0.8rem; }
+  .sticky-bar-text strong { display: block; }
+}
 
 /* ---------------------------------------------------------
    Responsivo

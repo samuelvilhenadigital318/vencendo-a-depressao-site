@@ -78,6 +78,26 @@
     }
   }
 
+  /* ---------------- Barra fixa de compra ---------------- */
+  var stickyBar = document.getElementById("sticky-bar");
+  var heroSection = document.querySelector(".hero");
+  var offerSection = document.getElementById("comprar");
+  if (stickyBar && heroSection) {
+    var updateSticky = function () {
+      var heroBottom = heroSection.getBoundingClientRect().bottom;
+      var pastHero = heroBottom < 0;
+      var inOffer = false;
+      if (offerSection) {
+        var r = offerSection.getBoundingClientRect();
+        inOffer = r.top < window.innerHeight * 0.6 && r.bottom > 0;
+      }
+      stickyBar.classList.toggle("is-visible", pastHero && !inOffer);
+    };
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky);
+    updateSticky();
+  }
+
   /* ---------------- Tilt sutil do livro ao mover o mouse ---------------- */
   var figure = document.querySelector(".hero-figure");
   var inner = document.querySelector(".hero-figure-tilt");
